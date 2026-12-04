@@ -32,6 +32,11 @@ const PROJECT_METADATA = {
         title: "🧠 Memory Game 🧠",
         date: "2026-02-13", 
         desc: "A fun memory game where you match pairs of cards."
+    },
+    "interactive_christmas_tree_20261204/index.html": {
+        title: "2026 Christmas Tree for Ryy",
+        date: "2026-12-25",
+        desc: "An interactive 3D Christmas tree with polaroid memories, particles, and gesture controls."
     }
     // Add more files here as needed:
 };
@@ -120,18 +125,26 @@ async function fetchGitHubData() {
 
             const path = item.path;
             
-            // 1. Projects (in code/ folder, .html files)
+            // 1. Projects (in code/ folder)
+            // Include top-level code/*.html and code/<slug>/index.html only.
             if (path.startsWith('code/') && path.endsWith('.html')) {
-                const filename = path.split('/').pop();
-                const metadata = PROJECT_METADATA[filename] || {};
-                
+                const rel = path.slice('code/'.length);
+                const parts = rel.split('/');
+                const isTopLevel = parts.length === 1;
+                const isSlugIndex = parts.length === 2 && parts[1] === 'index.html';
+                if (!isTopLevel && !isSlugIndex) return;
+
+                const filename = parts[parts.length - 1];
+                const metadata = PROJECT_METADATA[rel] || PROJECT_METADATA[filename] || {};
+
                 // Construct GitHub Pages URL
                 // Format: https://{owner}.github.io/{repo}/{path}
-                const pagesUrl = `https://${owner}.github.io/${repo}/${path}`;
+                const encodedPath = path.split('/').map(encodeURIComponent).join('/');
+                const pagesUrl = `https://${String(owner).toLowerCase()}.github.io/${repo}/${encodedPath}`;
 
                 siteData.projects.push({
-                    title: metadata.title || formatTitle(filename),
-                    date: metadata.date || extractDate(filename),
+                    title: metadata.title || formatTitle(isSlugIndex ? parts[0] : filename),
+                    date: metadata.date || extractDate(isSlugIndex ? parts[0] : filename),
                     desc: metadata.desc || "Interactive Web Animation",
                     link: pagesUrl
                 });
