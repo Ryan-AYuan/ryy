@@ -32,6 +32,11 @@ const PROJECT_METADATA = {
         title: "🧠 Memory Game 🧠",
         date: "2026-02-13", 
         desc: "A fun memory game where you match pairs of cards."
+    },
+    "Christmas-Tree/index.html": {
+        title: "2026 Christmas Tree for Ryy",
+        date: "2026-12-25",
+        desc: "A night-sky Christmas tree for Ryy, with anniversary photos and a star-river ending."
     }
     // Add more files here as needed:
 };
